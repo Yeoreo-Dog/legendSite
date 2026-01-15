@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model legend_site_user {
+  id              String    @id(map: "pk_legend_site_user") @db.VarChar(100)
+  pwd             String?   @db.VarChar(100)
+  email           String?   @db.VarChar(100)
+  name            String?   @db.VarChar(100)
+  telephone       String?   @db.VarChar(11)
+  nickname        String?   @db.VarChar(100)
+  admin_yn        String?   @db.VarChar(2)
+  reg_date        DateTime? @db.Timestamp(6)
+  point           Int?
+  recommend_user  String?   @db.VarChar(100)
+  last_login_ip   String?   @db.VarChar(100)
+  last_login_date DateTime? @db.Timestamp(6)
+}
+
+model legend_site_guarantee_site {
+  seq         Int     @id(map: "pk_legend_site_guarantee_site")
+  name        String? @db.VarChar(100)
+  description String?
+}
